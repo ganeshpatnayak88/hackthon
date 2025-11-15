@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Stats — Peer Feedback Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="ribbon b2" aria-hidden="true"></div>
+
+ <nav class="nav">
+    <div class="brand"><div class="logo">PF</div> PeerFeedback <span>Hub</span></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/submit/">Submit</a>
+      <a href="/feedback/">Feedback</a>
+      <a href="/stats/">Stats</a>
+      <a href="/about/">About</a>
+    </div>
+</nav>
+
+  <div class="container">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:800; font-size:20px;">Analytics</div>
+          <div style="color:#64748b; margin-top:6px;">Distribution & trends</div>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <button class="btn ghost" onclick="exportCSV()">Export CSV</button>
+          <button class="btn ghost" onclick="clearAllFeedbackUI()">Clear all</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:18px; margin-top:18px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:280px;" class="chart-panel">
+          <div style="color:#64748b;">Summary</div>
+          <div style="display:flex; gap:12px; margin-top:8px;">
+            <div><div style="font-weight:800; font-size:20px;" id="totalFeedback">0</div><div style="color:#64748b;">Total</div></div>
+            <div><div style="font-weight:800; font-size:20px;" id="avgRatingMain">0.0</div><div style="color:#64748b;">Avg Rating</div></div>
+          </div>
+        </div>
+
+        <div style="flex:2; min-width:420px;" class="chart-panel">
+          <div style="font-weight:700; margin-bottom:8px;">Ratings distribution</div>
+          <canvas id="ratingBarChart"></canvas>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;" class="chart-panel">
+        <div style="font-weight:700; margin-bottom:8px;">Trend (per submission)</div>
+        <canvas id="ratingLineChart"></canvas>
+      </div>
+
+    </div>
+  </div>
+  
+<script src="{% static 'stats.js' %}"></script>
+<script src="{% static 'app.js' %}"></script>
+
+
+</body>
+</html>

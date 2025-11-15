@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Feedback — Peer Feedback Hub</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="ribbon b2" aria-hidden="true"></div>
+
+ <nav class="nav">
+    <div class="brand"><div class="logo">PF</div> PeerFeedback <span>Hub</span></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/submit/">Submit</a>
+      <a href="/feedback/">Feedback</a>
+      <a href="/stats/">Stats</a>
+      <a href="/about/">About</a>
+    </div>
+</nav>
+
+  <div class="container">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div style="font-weight:800; font-size:20px;">All feedback</div>
+          <div style="color:#64748b; margin-top:6px;">Review, filter and manage entries</div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <input id="filterMentor" placeholder="mentor" class="input" style="width:160px;">
+          <input id="filterWeek" placeholder="week" class="input" style="width:96px;">
+          <button class="btn ghost" onclick="applyFilters()">Apply</button>
+          <button class="btn ghost" onclick="resetDB()">Reset</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; color:#64748b;">Average rating: <strong id="avgRating">0.0</strong></div>
+      <div id="feedbackList" class="feedback-list" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+<script src="{% static 'app.js' %}"></script>
+</body>
+</html>

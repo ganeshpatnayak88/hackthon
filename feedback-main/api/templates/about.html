@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>About — Peer Feedback Hub</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+{% comment %} <script src="{% static 'app.js' %}"></script> {% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="ribbon b2" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="brand"><div class="logo">PF</div> PeerFeedback <span>Hub</span></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/submit/">Submit</a>
+      <a href="/feedback/">Feedback</a>
+      <a href="/stats/">Stats</a>
+      <a href="/about/">About</a>
+    </div>
+</nav>
+
+  <div class="container">
+    <div class="panel">
+      <h2 style="font-weight:800;">About the project</h2>
+      <p style="color:#64748b; margin-top:10px;">Peer Feedback Hub — a vibrant, modern tool to collect feedback and visualize insights. Built for hackathons: quick to demo and visually memorable.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:18px;">
+        <div class="panel"><div style="font-weight:700;">Team Lead</div><div style="color:#64748b; margin-top:6px;">Feature planning & integration</div></div>
+        <div class="panel"><div style="font-weight:700;">Frontend</div><div style="color:#64748b; margin-top:6px;">UI, animations, visuals</div></div>
+        <div class="panel"><div style="font-weight:700;">Backend</div><div style="color:#64748b; margin-top:6px;">(Optional) API & DB</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

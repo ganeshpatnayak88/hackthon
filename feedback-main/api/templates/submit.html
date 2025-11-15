@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Submit — Peer Feedback Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="ribbon b2" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="brand"><div class="logo">PF</div> PeerFeedback <span>Hub</span></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/submit/">Submit</a>
+      <a href="/feedback/">Feedback</a>
+      <a href="/stats/">Stats</a>
+      <a href="/about/">About</a>
+    </div>
+</nav>
+
+  <div class="container">
+    <div class="panel" style="display:flex; gap:22px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:320px;">
+        <h2 style="font-size:20px; font-weight:800;">Share feedback</h2>
+        <br><br>
+
+        <label style="margin-top:14px; font-weight:700; color:#071226;">Name</label>
+        <input id="name" class="input" placeholder="Your name (optional)">
+<br><br>
+        <label style="margin-top:10px; font-weight:700; color:#071226;">Mentor <span class="required">*</span></label>
+        <input id="mentor" class="input" placeholder="Mentor name ">
+<br><br>
+        <label style="margin-top:10px; font-weight:700; color:#071226;">Week</label>
+        <input id="week" class="input" placeholder="Week number (optional)">
+<br><br>
+        <label style="margin-top:10px; font-weight:700; color:#071226;">Rating <span class="required">*</span></label>
+        <div id="ratingStars" style="margin-top:8px;"></div>
+<br>
+        <label style="margin-top:12px; font-weight:700; color:#071226;">Comment <span class="required">*</span></label>
+        <textarea id="comment" class="input" placeholder="What went well? What could be better?"></textarea>
+
+        <div style="display:flex; gap:12px; margin-top:14px;">
+          <button class="btn primary" onclick="submitFeedback()">Submit</button>
+          <button class="btn ghost" onclick="document.getElementById('comment').value='';">Clear</button>
+        </div>
+      </div>
+
+      <div style="width:360px;">
+        <div style="font-weight:800;">Live preview</div>
+        <div class="demo-card" style="margin-top:12px;">
+          <div id="pv-name" class="demo-name">Anonymous</div>
+          <div id="pv-stars" class="demo-stars">☆☆☆☆☆</div>
+          <div id="pv-comment" class="demo-comment" style="color:#64748b;">Your comment preview...</div>
+        </div>
+
+        <div style="margin-top:16px; font-size:13px; color:#64748b;">Tips: Be concise. Give constructive points. Star shows overall sentiment.</div>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+  // preview bindings
+  const nameEl = document.getElementById('name'), commentEl = document.getElementById('comment');
+  nameEl && nameEl.addEventListener('input', ()=> document.getElementById('pv-name').innerText = nameEl.value || 'Anonymous');
+  commentEl && commentEl.addEventListener('input', ()=> document.getElementById('pv-comment').innerText = commentEl.value || 'Your comment preview...');
+  window.addEventListener('rating-change', ()=> {
+    const s = window.selectedRating || 0;
+    document.getElementById('pv-stars').innerText = '★'.repeat(s) + '☆'.repeat(5-s);
+  });
+</script>
+
+<script src="{% static 'stars.js' %}"></script>
+<script src="{% static 'app.js' %}"></script>
+</body>
+</html>

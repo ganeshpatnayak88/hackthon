@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Peer Feedback Hub — Vibrant</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+  {% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+{% comment %} <script src="{% static 'app.js' %}"></script> {% endcomment %}
+
+</head>
+<body>
+
+  <!-- animated ribbons -->
+  <div class="ribbon" aria-hidden="true"></div>
+  <div class="ribbon b2" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="brand"><div class="logo">PF</div> PeerFeedback <span>Hub</span></div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/submit/">Submit</a>
+      <a href="/feedback/">Feedback</a>
+      <a href="/stats/">Stats</a>
+      <a href="/about/">About</a>
+    </div>
+</nav>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-left reveal">
+        <div class="hero-card panel">
+          <div class="huge">Feedback that sparks growth.</div>
+          <div class="lead">Collect quick star ratings, capture short actionable comments, and visualize trends with vibrant charts — built to impress at hackathons.</div>
+
+          <div class="cta">
+            <button class="btn primary" onclick="location.href='/submit/'">Give feedback</button>
+            <button class="btn ghost" onclick="location.href='/stats/'">See charts</button>
+          </div>
+
+          <div class="stats-mini">
+            <div class="stat"><div class="num" id="homeTotal">0</div><div class="lbl">Total</div></div>
+            <div class="stat"><div class="num" id="homeAvg">0.0</div><div class="lbl">Avg</div></div>
+            <div class="stat"><div class="num" id="homeMentors">0</div><div class="lbl">Mentors</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right reveal">
+        <div class="preview panel">
+          <div class="hdr"><div class="dot d-red"></div><div class="dot d-purple"></div><div class="dot d-cyan"></div></div>
+          <div style="font-weight:800; font-size:16px; margin-bottom:8px;">Live preview</div>
+
+          <div class="demo-card">
+            <div class="demo-name">Aarav</div>
+            <div class="demo-stars">★★★★★</div>
+            <div class="demo-comment">Clear and helpful.</div>
+          </div>
+
+          <div class="demo-card">
+            <div class="demo-name">Sneha</div>
+            <div class="demo-stars">★★★★☆</div>
+            <div class="demo-comment">Great explanations.</div>
+          </div>
+
+          <div class="demo-card">
+            <div class="demo-name">Ravi</div>
+            <div class="demo-stars">★★★★★</div>
+            <div class="demo-comment">Excellent!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature reveal"><strong>Fast submit</strong><div style="color:#64748b;margin-top:8px;">Submit feedback in seconds.</div></div>
+      <div class="feature reveal"><strong>Vibrant analytics</strong><div style="color:#64748b;margin-top:8px;">Gradient charts, distribution, and trendlines.</div></div>
+      <div class="feature reveal"><strong>Filters & export</strong><div style="color:#64748b;margin-top:8px;">Filter by mentor/week and export CSV.</div></div>
+    </section>
+
+  </div>
+
+  <footer style="text-align:center;color:#64748b;margin-top:40px;">© <span id="yr"></span> Peer Feedback Hub</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('yr').innerText = new Date().getFullYear();
+
+  // reveal animation
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.12});
+  reveals.forEach(r=>obs.observe(r));
+
+  const API = "/api/stats/";
+
+  fetch(API)
+    .then(res => res.json())
+    .then(stats => {
+      animate("homeTotal", stats.total);
+      animate("homeAvg", stats.avg, true);
+      animate("homeMentors", stats.mentors);
+    })
+    .catch(err => console.error("Cannot load stats:", err));
+
+  function animate(id,end,dec=false){
+    const el = document.getElementById(id); 
+    if(!el) return;
+    let v = 0;
+    const anim = ()=>{
+      v += (end - v) * 0.16;
+      el.innerText = dec ? v.toFixed(1) : Math.floor(v);
+      if(Math.abs(end - v) > 0.3) requestAnimationFrame(anim);
+      else el.innerText = end;
+    };
+    anim();
+  }
+});
+</script>
+
+
+</body>
+</html>
